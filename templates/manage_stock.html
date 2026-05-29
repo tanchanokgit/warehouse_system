@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Stock</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#F5F5F5;
+  display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:260px;
+  height:100vh;
+  background:#1C2951;
+  color:white;
+  padding:30px 20px;
+  position:fixed;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:bold;
+  margin-bottom:50px;
+}
+
+.menu{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.menu button{
+  height:50px;
+  border:none;
+  border-radius:12px;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  text-align:left;
+  padding-left:20px;
+}
+
+.menu button:hover{
+  background:#FFCC33;
+  color:#1C2951;
+  transform:translateX(5px);
+}
+
+/* MAIN */
+.main{
+  margin-left:260px;
+  width:100%;
+  padding:35px;
+}
+
+.title{
+  font-size:26px;
+  margin-bottom:20px;
+  color:#222;
+}
+
+/* SEARCH */
+.search-box{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:25px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.search-box input{
+  width:300px;
+  height:45px;
+  border:1px solid #ddd;
+  border-radius:12px;
+  padding:0 18px;
+  font-size:15px;
+}
+
+/* ADD PRODUCT */
+.form-box{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  margin-bottom:30px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+  display:none;
+}
+
+.form-box h2{
+  margin-bottom:20px;
+}
+
+.form-box input{
+  width:100%;
+  height:50px;
+  margin-bottom:15px;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:10px;
+}
+
+.form-box button{
+  width:100%;
+  height:50px;
+  border:none;
+  border-radius:10px;
+  background:#1C2951;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* TABLE */
+.table-box{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+}
+
+th{
+  background:#1C2951;
+  color:white;
+  padding:12px;
+  text-align:left;
+}
+
+td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  vertical-align:top;
+}
+
+.img-preview{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:8px;
+}
+
+.product-name{
+  font-size:16px;
+  font-weight:bold;
+  color:#1C2951;
+  margin-bottom:8px;
+}
+
+input{
+  width:100%;
+  padding:8px;
+  border:1px solid #ddd;
+  border-radius:8px;
+}
+
+.btn-update{
+  width:100%;
+  padding:10px;
+  background:#1C2951;
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:8px;
+}
+
+.btn-edit{
+  width:100%;
+  padding:10px;
+  background:#FFCC33;
+  color:#1C2951;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:5px;
+}
+
+.btn-add{
+  background:#1C2951;
+  color:white;
+  border:none;
+  padding:12px 22px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.btn-add:hover{
+  background:#FFCC33;
+  color:#1C2951;
+}
+
+.btn-delete{
+  display:block;
+  text-align:center;
+  padding:10px;
+  background:#EE4D2D;
+  color:white;
+  border-radius:10px;
+  text-decoration:none;
+}
+
+.stock-controls{
+  display:flex;
+  gap:5px;
+  margin-top:5px;
+}
+
+.stock-controls button{
+  flex:1;
+  border:none;
+  padding:6px;
+  border-radius:6px;
+  cursor:pointer;
+  color:white;
+}
+
+.plus{
+  background:green;
+}
+
+.minus{
+  background:#999;
+}
+
+.edit-form{
+  display:none;
+  margin-top:10px;
+}
+
+@media(max-width:768px){
+  .sidebar{
+    display:none;
+  }
+
+  .main{
+    margin-left:0;
+  }
+
+  .search-box{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .search-box input{
+    width:100%;
+  }
+
+  .btn-add{
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+  <div class="logo">
+    Warehouse
+  </div>
+
+  <div class="menu">
+    <button onclick="location.href='/admin'">
+      📊 Dashboard
+    </button>
+
+    <button onclick="location.href='/manage-stock'">
+      📦 Manage Stock
+    </button>
+
+    <button onclick="location.href='/request-history'">
+      📜 History
+    </button>
+
+    <button onclick="location.href='/logout'">
+      🚪 Logout
+    </button>
+  </div>
+
+</div>
+
+<div class="main">
+
+  <div class="title">
+    📦 Stock Management
+  </div>
+
+  <div class="search-box">
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="🔍 ค้นหาสินค้า..."
+      onkeyup="searchProduct()"
+    >
+
+    <button type="button"
+            class="btn-add"
+            onclick="toggleAddProduct()">
+      ➕ Add Product
+    </button>
+
+  </div>
+
+  <div class="form-box"
+       id="addProductForm">
+
+    <h2>➕ Add Product</h2>
+
+    <form method="POST"
+          action="/add-product">
+
+      <input type="text"
+             name="product_name"
+             placeholder="Product Name"
+             required>
+
+      <input type="number"
+             name="stock_qty"
+             placeholder="Stock"
+             required>
+
+      <input type="text"
+             name="image"
+             placeholder="Image URL"
+             required>
+
+      <button type="submit">
+        Add Product
+      </button>
+
+    </form>
+
+  </div>
+
+  <div class="table-box">
+
+    <h2>
+      📋 Product Database
+    </h2>
+
+    <table>
+
+      <tr>
+        <th>ID</th>
+        <th>Image</th>
+        <th>Product</th>
+        <th>Stock</th>
+        <th>Delete</th>
+      </tr>
+
+      {% for p in products %}
+      <tr class="product-row">
+
+        <td>{{ p.id }}</td>
+
+        <td>
+          {% if p.image %}
+            <img src="{{ p.image }}"
+                 class="img-preview">
+          {% else %}
+            <img src="https://via.placeholder.com/70"
+                 class="img-preview">
+          {% endif %}
+
+          <button type="button"
+                  class="btn-edit"
+                  onclick="showEditImage({{ p.id }})">
+            แก้ไขรูป
+          </button>
+
+          <form method="POST"
+                action="/update-product/{{ p.id }}"
+                id="edit-image-form-{{ p.id }}"
+                class="edit-form">
+
+            <input type="hidden"
+                   name="product_name"
+                   value="{{ p.product_name }}">
+
+            <input type="hidden"
+                   name="stock_qty"
+                   value="{{ p.stock_qty }}">
+
+            <input type="text"
+                   name="image"
+                   value="{{ p.image }}"
+                   placeholder="Image URL">
+
+            <button type="submit"
+                    class="btn-update">
+              บันทึกรูป
+            </button>
+
+          </form>
+        </td>
+
+        <td>
+
+          <div class="product-name">
+            {{ p.product_name }}
+          </div>
+
+          <button type="button"
+                  class="btn-edit"
+                  onclick="showEditName({{ p.id }})">
+            แก้ไขชื่อ
+          </button>
+
+          <form method="POST"
+                action="/update-product/{{ p.id }}"
+                id="edit-name-form-{{ p.id }}"
+                class="edit-form">
+
+            <input type="text"
+                   name="product_name"
+                   value="{{ p.product_name }}">
+
+            <input type="hidden"
+                   name="stock_qty"
+                   value="{{ p.stock_qty }}">
+
+            <input type="hidden"
+                   name="image"
+                   value="{{ p.image }}">
+
+            <button type="submit"
+                    class="btn-update">
+              บันทึกชื่อ
+            </button>
+
+          </form>
+
+        </td>
+
+        <td>
+
+          <form method="POST"
+                action="/update-product/{{ p.id }}">
+
+            <input type="hidden"
+                   name="product_name"
+                   value="{{ p.product_name }}">
+
+            <input type="hidden"
+                   name="image"
+                   value="{{ p.image }}">
+
+            <input type="number"
+                   name="stock_qty"
+                   value="{{ p.stock_qty }}">
+
+            <div class="stock-controls">
+
+              <button type="button"
+                      class="plus"
+                      onclick="increaseStock(this)">
+                +1
+              </button>
+
+              <button type="button"
+                      class="minus"
+                      onclick="decreaseStock(this)">
+                -1
+              </button>
+
+            </div>
+
+            <button type="submit"
+                    class="btn-update">
+              Update Stock
+            </button>
+
+          </form>
+
+        </td>
+
+        <td>
+          <a class="btn-delete"
+             href="/delete-product/{{ p.id }}"
+             onclick="return confirm('Delete this product?')">
+            Delete
+          </a>
+        </td>
+
+      </tr>
+      {% endfor %}
+
+    </table>
+
+  </div>
+
+</div>
+
+<script>
+function toggleAddProduct(){
+
+  let form =
+    document.getElementById("addProductForm");
+
+  if(form.style.display === "block"){
+    form.style.display = "none";
+  }else{
+    form.style.display = "block";
+  }
+}
+
+function showEditName(id){
+
+  let form =
+    document.getElementById(
+      "edit-name-form-" + id
+    );
+
+  if(form.style.display === "block"){
+    form.style.display = "none";
+  }else{
+    form.style.display = "block";
+  }
+}
+
+function showEditImage(id){
+
+  let form =
+    document.getElementById(
+      "edit-image-form-" + id
+    );
+
+  if(form.style.display === "block"){
+    form.style.display = "none";
+  }else{
+    form.style.display = "block";
+  }
+}
+
+function increaseStock(button){
+
+  let input =
+    button.parentElement
+          .previousElementSibling;
+
+  input.value =
+    Number(input.value) + 1;
+}
+
+function decreaseStock(button){
+
+  let input =
+    button.parentElement
+          .previousElementSibling;
+
+  if(Number(input.value) > 0){
+    input.value =
+      Number(input.value) - 1;
+  }
+}
+
+function searchProduct(){
+
+  let keyword =
+    document.getElementById("searchInput")
+            .value
+            .toLowerCase()
+            .trim();
+
+  let rows =
+    document.querySelectorAll(".product-row");
+
+  rows.forEach(row => {
+
+    let text =
+      row.innerText.toLowerCase();
+
+    if(text.includes(keyword)){
+      row.style.display = "";
+    }else{
+      row.style.display = "none";
+    }
+
+  });
+}
+</script>
+
+</body>
+</html>

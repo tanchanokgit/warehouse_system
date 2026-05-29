@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Withdraw Requests</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .topbar {
+            background: #0d47a1;
+            color: white;
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #0d47a1;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .pending {
+            color: #ef6c00;
+            font-weight: bold;
+        }
+
+        .approved {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .approve-btn {
+            background: #2e7d32;
+        }
+
+        .reject-btn {
+            background: #c62828;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: #0d47a1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    รายการคำขอเบิกสินค้า
+</div>
+
+<div class="container">
+
+    <a href="/admin" class="back">← กลับหน้าแอดมิน</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>สินค้า</th>
+            <th>จำนวนที่ขอ</th>
+            <th>Stock ปัจจุบัน</th>
+            <th>Status</th>
+            <th>วันที่ขอ</th>
+            <th>Action</th>
+        </tr>
+
+        {% for r in requests %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.product_name }}</td>
+            <td>{{ r.quantity }}</td>
+            <td>{{ r.stock_qty }}</td>
+
+            <td class="{{ r.status }}">
+                {{ r.status }}
+            </td>
+
+            <td>{{ r.created_at }}</td>
+
+            <td>
+                {% if r.status == 'pending' %}
+                    <button class="approve-btn"
+                            onclick="approveRequest({{ r.id }})">
+                        Approve
+                    </button>
+
+                    <button class="reject-btn"
+                            onclick="rejectRequest({{ r.id }})">
+                        Reject
+                    </button>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<script>
+async function approveRequest(id){
+    try {
+        const res = await fetch(`/admin/approve-request/${id}`, {
+            method: "POST"
+        });
+
+        const data = await res.json();
+        alert(data.message);
+
+        if (data.success) {
+            location.reload();
+        }
+
+    } catch(error) {
+        console.log(error);
+        alert("Approve ไม่สำเร็จ");
+    }
+}
+
+async function rejectRequest(id){
+    try {
+        const res = await fetch(`/admin/reject-request/${id}`, {
+            method: "POST"
+        });
+
+        const data = await res.json();
+        alert(data.message);
+
+        if (data.success) {
+            location.reload();
+        }
+
+    } catch(error) {
+        console.log(error);
+        alert("Reject ไม่สำเร็จ");
+    }
+}
+</script>
+
+</body>
+</html>

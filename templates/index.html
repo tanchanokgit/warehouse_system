@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Warehouse Login</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      background:
+      linear-gradient(rgba(10,20,50,0.75),
+      rgba(10,20,50,0.75)),
+      url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1974&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+    }
+
+    .login-box{
+
+      width:900px;
+      max-width:95%;
+
+      min-height:520px;
+
+      background:white;
+
+      border-radius:30px;
+
+      overflow:hidden;
+
+      display:flex;
+
+      box-shadow:0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    /* LEFT */
+
+    .left{
+
+      width:45%;
+
+      background:#0D1B4C;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+
+      padding:40px;
+    }
+
+    .left img{
+
+      width:240px;
+
+      max-width:100%;
+
+      object-fit:contain;
+
+      margin-bottom:30px;
+    }
+
+    .left h1{
+
+      color:white;
+
+      font-size:32px;
+
+      text-align:center;
+
+      margin-bottom:15px;
+    }
+
+    .left p{
+
+      color:#cfd8ff;
+
+      text-align:center;
+
+      line-height:1.7;
+    }
+
+    /* RIGHT */
+
+    .right{
+
+      width:55%;
+
+      padding:60px;
+    }
+
+    .right h2{
+
+      color:#0D1B4C;
+
+      font-size:34px;
+
+      margin-bottom:10px;
+    }
+
+    .right p{
+
+      color:#777;
+
+      margin-bottom:40px;
+    }
+
+    .input-box{
+
+      margin-bottom:25px;
+    }
+
+    .input-box label{
+
+      display:block;
+
+      margin-bottom:8px;
+
+      color:#333;
+
+      font-weight:bold;
+    }
+
+    .input-box input{
+
+      width:100%;
+
+      height:55px;
+
+      border:1px solid #ddd;
+
+      border-radius:14px;
+
+      padding:0 18px;
+
+      font-size:16px;
+
+      transition:0.3s;
+    }
+
+    .input-box input:focus{
+
+      border-color:#1C2951;
+
+      outline:none;
+
+      box-shadow:0 0 10px rgba(28,41,81,0.15);
+    }
+
+    .login-btn{
+
+      width:100%;
+
+      height:55px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:#1C2951;
+
+      color:white;
+
+      font-size:18px;
+
+      cursor:pointer;
+
+      transition:0.3s;
+
+      margin-top:10px;
+    }
+
+    .login-btn:hover{
+
+      background:#1C2951;
+
+      transform:translateY(-2px);
+    }
+
+    .footer{
+
+      margin-top:25px;
+
+      text-align:center;
+
+      color:#888;
+
+      font-size:14px;
+    }
+
+    @media(max-width:850px){
+
+      .login-box{
+        flex-direction:column;
+      }
+
+      .left,
+      .right{
+        width:100%;
+      }
+
+      .right{
+        padding:40px 30px;
+      }
+
+      .left{
+        padding:30px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="login-box">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+      <img src="https://play-lh.googleusercontent.com/j9WDB4NWSiqa7H6BCWK7LrHOIy_h4LJuVoTFtNG6ekC0lzt_JZQ_0zjU5MKKR8Yyww" alt="logo">
+
+      <h1>Warehouse System</h1>
+
+      <p>
+        ระบบจัดการคลังสินค้า<br>
+        สำหรับแอดมินและผู้ใช้งาน
+      </p>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+      <h2>Login</h2>
+
+      <p>
+        กรุณาเข้าสู่ระบบเพื่อใช้งาน
+      </p>
+
+      <form action="/login" method="POST">
+
+        <div class="input-box">
+
+          <label>Username</label>
+
+          <input type="text" name="username" placeholder="Enter username" required>
+
+        </div>
+
+        <div class="input-box">
+
+          <label>Password</label>
+
+          <input type="password" name="password" placeholder="Enter password" required>
+
+        </div>
+
+        <button type="submit" class="login-btn">
+          Login
+        </button>
+
+      </form>
+
+      <div class="footer">
+        Warehouse Management System
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

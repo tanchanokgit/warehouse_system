@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Request History</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#F5F5F5;
+      display:flex;
+    }
+
+    .sidebar{
+      width:260px;
+      height:100vh;
+      background:#1C2951;
+      color:white;
+      padding:30px 20px;
+      position:fixed;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+      margin-bottom:50px;
+    }
+
+    .menu{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .menu button{
+      height:50px;
+      border:none;
+      border-radius:12px;
+      background:rgba(255,255,255,0.08);
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      text-align:left;
+      padding-left:20px;
+    }
+
+    .menu button:hover{
+      background:#FFCC33;
+      color:#1C2951;
+    }
+
+    .main{
+      margin-left:260px;
+      width:100%;
+      padding:35px;
+    }
+
+    .table-box{
+      background:white;
+      border-radius:20px;
+      padding:25px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    th{
+      background:#1C2951;
+      color:white;
+      padding:15px;
+      text-align:left;
+    }
+
+    td{
+      padding:15px;
+      border-bottom:1px solid #eee;
+    }
+
+    .status-approved{
+      color:green;
+      font-weight:bold;
+    }
+
+    .status-rejected{
+      color:red;
+      font-weight:bold;
+    }
+
+    .status-pending{
+      color:orange;
+      font-weight:bold;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+  <div class="logo">
+    Warehouse
+  </div>
+
+  <div class="menu">
+
+    <button onclick="window.location.href='/admin'">
+      📊 Dashboard
+    </button>
+
+    <button onclick="location.href='/manage-stock'">
+      📦 Manage Stock
+    </button>
+
+    <button onclick="window.location.href='/request-history'">
+      📜 Request History
+    </button>
+
+    <button onclick="window.location.href='/logout'">
+      🚪 Logout
+    </button>
+
+  </div>
+
+</div>
+
+<div class="main">
+
+  <div class="table-box">
+
+    <h2>
+      📜 Request History
+    </h2>
+
+    <table>
+
+      <tr>
+        <th>User</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Date</th>
+        <th>Result</th>
+      </tr>
+
+      {% for r in requests %}
+
+      <tr>
+
+        <td>{{ r.username }}</td>
+
+        <td>{{ r.product_name }}</td>
+
+        <td>{{ r.quantity }}</td>
+
+        <td>
+          {{ r.created_at.strftime('%d/%m/%Y %H:%M') }}
+        </td>
+
+        <td>
+
+          {% if r.status == 'approved' %}
+
+            <span class="status-approved">
+              Approved
+            </span>
+
+          {% elif r.status == 'pending' %}
+
+            <span class="status-pending">
+              Pending
+            </span>
+
+          {% else %}
+
+            <span class="status-rejected">
+              Rejected
+            </span>
+
+          {% endif %}
+
+        </td>
+
+      </tr>
+
+      {% endfor %}
+
+    </table>
+
+  </div>
+
+</div>
+
+</body>
+</html>

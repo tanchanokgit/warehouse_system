@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#FFFFF0;
+}
+
+/* TOPBAR */
+.topbar{
+    background:#0d47a1;
+    color:white;
+    padding:18px;
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+/* CART ITEM */
+.cart-item{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* IMAGE */
+.cart-item img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* INFO */
+.info{
+    flex-grow:1;
+}
+
+.name{
+    font-size:20px;
+    font-weight:bold;
+    color:#0d47a1;
+}
+
+.stock{
+    margin-top:8px;
+    color:#555;
+}
+
+/* QUANTITY */
+.qty{
+    margin-top:8px;
+    font-size:16px;
+}
+
+/* BUTTONS */
+.actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+button{
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    font-size:14px;
+}
+
+.remove-btn{
+    background:#f44336;
+}
+
+.remove-btn:hover{
+    background:#d32f2f;
+}
+
+.checkout-btn{
+    background:#4CAF50;
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    margin-top:30px;
+}
+
+.checkout-btn:hover{
+    background:#388E3C;
+}
+
+/* EMPTY */
+.empty{
+    text-align:center;
+    margin-top:50px;
+    font-size:20px;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    🛒 ตะกร้าสินค้า
+</div>
+
+<div class="container">
+
+{% if carts %}
+
+    {% for c in carts %}
+
+    <div class="cart-item">
+
+        {% if c.image %}
+
+        <img src="{{ c.image }}">
+
+        {% else %}
+
+        <img src="https://via.placeholder.com/120">
+
+        {% endif %}
+
+        <div class="info">
+
+            <div class="name">
+                {{ c.product_name }}
+            </div>
+
+            <div class="stock">
+                Stock คงเหลือ: {{ c.stock_qty }}
+            </div>
+
+            <div class="qty">
+                จำนวนที่เลือก: {{ c.quantity }}
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="remove-btn"
+                    onclick="removeCart({{ c.id }})">
+                ลบสินค้า
+            </button>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <button class="checkout-btn"
+            onclick="checkout()">
+        ✅ ยืนยันการเบิกสินค้า
+    </button>
+
+{% else %}
+
+    <div class="empty">
+        ไม่มีสินค้าในตะกร้า
+    </div>
+
+{% endif %}
+
+</div>
+
+<script>
+
+async function removeCart(id){
+
+    if(!confirm("ต้องการลบสินค้านี้ ?")){
+        return;
+    }
+
+    const response = await fetch(`/remove-cart/${id}`,{
+        method:"POST"
+    });
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    location.reload();
+}
+
+async function checkout(){
+
+    if(!confirm("ยืนยันการเบิกสินค้า ?")){
+        return;
+    }
+
+    const response = await fetch(`/checkout`,{
+        method:"POST"
+    });
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    location.reload();
+}
+@app.route("/notify-stock/<int:product_id>", methods=["POST"])
+def notify_stock(product_id):
+
+    if "user_id" not in session:
+        return jsonify({"message": "กรุณา login"}), 401
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO stock_notifications
+        (product_id, user_id, message, status)
+        VALUES (%s, %s, %s, 'pending')
+    """, (
+        product_id,
+        session["user_id"],
+        "สินค้าหมด กรุณาเติมสต็อก"
+    ))
+
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    return jsonify({"message": "แจ้งแอดมินแล้ว"})
+</script>
+
+</body>
+</html>

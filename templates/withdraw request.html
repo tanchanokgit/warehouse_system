@@ -1,0 +1,51 @@
+<div class="table-box">
+
+  <h2>📩 Withdraw Requests</h2>
+
+  <table>
+
+    <tr>
+      <th>User</th>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    {% for r in requests %}
+
+    <tr>
+
+      <td>{{ r.user }}</td>
+      <td>{{ r.name }}</td>
+      <td>{{ r.quantity }}</td>
+
+      <td>
+        {% if r.status == "pending" %}
+          <span style="color:orange">Pending</span>
+        {% elif r.status == "approved" %}
+          <span style="color:green">Approved</span>
+        {% else %}
+          <span style="color:red">Rejected</span>
+        {% endif %}
+      </td>
+
+      <td>
+
+        <form method="POST" action="/approve/{{ r.id }}">
+          <button class="approve">Approve</button>
+        </form>
+
+        <form method="POST" action="/reject/{{ r.id }}">
+          <button class="reject">Reject</button>
+        </form>
+
+      </td>
+
+    </tr>
+
+    {% endfor %}
+
+  </table>
+
+</div>
